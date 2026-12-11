@@ -1,34 +1,42 @@
 # simfetch
 
-**Simple Linux information*
+**Simple Fetch -- Simple linux information.**
 
-VERSION: 1.0
+A lightweight Linux system information tool written in Bash.
 
-simfetch is a lightweight Linux system information tool written in Bash. It displays basic system information alongside ASCII art, keeping things simple without unnecessary complexity.
+simfetch displays basic system information alongside a customizable ASCII logo. It focuses on simplicity, readability, and easy customization.
 
 ## Features
 
-- Displays OS, kernel, hostname, CPU, RAM, desktop environment, shell, architecture, and uptime.
-- Lightweight Bash script.
-- Customizable ASCII logo.
-- Simple installation and uninstallation using Make.
+- Operating system detection
+- Desktop environment detection
+- Kernel version
+- Hostname
+- CPU information
+- GPU detection
+- System architecture
+- RAM usage
+- Shell information
+- System uptime
+- Customizable ASCII logo
+- Lightweight Bash script
 
 ## Installation
 
-Clone the repository first:
+Clone the repository:
 
 ```bash
 git clone https://github.com/Redzd/simfetch.git
 cd simfetch
 ```
 
-Install simfetch:
+Install using Make:
 
 ```bash
 sudo make install
 ```
 
-Once installed, run it from your terminal:
+Run simfetch:
 
 ```bash
 simfetch
@@ -36,21 +44,77 @@ simfetch
 
 ## Customization
 
-Want your own ASCII logo?
+simfetch keeps customization simple. You don't need a separate configuration file because the ASCII logo is built directly into the script.
 
-Open the `simfetch` script and replace the default ASCII art with your own.
+You can edit it using Nano, Xed, Vim, or any text editor you prefer.
 
-Make your terminal yours!
+### Changing the ASCII logo with Nano
+
+**Step 1 — Open your terminal.**
+
+**Step 2 — Navigate to the simfetch directory.**
+
+```bash
+cd ~/Projects/simfetch
+```
+
+If you cloned simfetch somewhere else, navigate to that directory instead.
+
+**Step 3 — Open the script using Nano.**
+
+```bash
+nano simfetch
+```
+
+**Step 4 — Find the `LOGO` section.**
+
+Look for this part of the script:
+
+```bash
+LOGO=$(cat << 'EOF'
+    .--.
+   |o_o |
+   |:_/ |
+  //   \ \
+ (|     | )
+/'\_   _/`\
+\___)=(___/
+EOF
+)
+```
+
+**Step 5 — Replace the ASCII art.**
+
+Delete the existing artwork and paste your own between the two `EOF` markers.
+
+You can use logos of different heights. simfetch will display the complete artwork alongside the system information.
+
+**Step 6 — Save your changes.**
+
+In Nano:
+
+1. Press `Ctrl + O` to save.
+2. Press `Enter` to confirm the filename.
+3. Press `Ctrl + X` to exit.
+
+**Step 7 — Test your changes.**
+
+```bash
+bash simfetch
+```
+
+That's it! Your custom ASCII logo should now appear.
+
+No separate configuration files, image assets, or additional customization tools required.
 
 ## Uninstallation
 
-To remove simfetch:
+If installed using Make:
 
 ```bash
-cd simfetch
 sudo make uninstall
 ```
 
 ## License
 
-simfetch is licensed under the [MIT License](LICENSE).
+simfetch is licensed under the MIT License. See [LICENSE](LICENSE) for details.
