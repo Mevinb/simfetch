@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+
+
+# simfetch - Simple Fetch
+#A lightweight Linux System Information Tool
+#version: 1.0
+# Terminal colors oooo beauty!
+RED='\033[31m'
+GREEN='\033[32m'
+CYAN='\033[36m'
+RESET='\033[0m'
+
+
+# Fetch Operating Sytem (like windows, mint, ubuntu etc.)
+OS=$(grep '^PRETTY_NAME=' /etc/os-release | cut -d '"' -f 2 )
+# Fetch kernel version (like NT or linux)
+KERNEL=$(uname -r)
+#fetch the computr host name
+HOST=$(hostname)
+#fethc the cpu like intel
+CPU=$(grep -m 1 "model name" /proc/cpuinfo | cut -d ':' -f 2 | xargs)
+#fetch the ram usage
+read TOTAL USED < <(free -h | awk '/Mem:/ {print $2, $3}')
+#fetch the DE (like xfce,kde, GNOME... and cinnamon)
+DE=$XDG_CURRENT_DESKTOP
+#fetch the shell (like bash)
+SHELL_NAME=$(basename "$SHELL")
+#i use ARCH btw
+ARCH=$(uname -m)
+#uptime fetch
+UPTIME=$(uptime -p)
+#logo! the fun and the hated part for me
+LOGO=$(cat << 'EOF'
+    .--.
+   |o_o |
+   |:_/ |
+  //   \ \
+ (|     | )
+/'\_   _/`\
+\___)=(___/
+EOF
+)
+
+#something something to hope it in proper way this time
+mapfile -t LOGO_LINES <<< "$LOGO"
+
+
+#store the system in proper way
+INFO=(
+		"OS: $OS"
+		"DE: $DE"
+		"Kernel: $KERNEL"
+		"Host: $HOST"
+		"CPU: $CPU"
+		"ARCH: $ARCH"
+		"RAM: $USED / $TOTAL"
+		"Shell: $SHELL_NAME"
+		"Uptime: $UPTIME"
+)
+
+
+# show the info
+
+#show the logo and info
+for i in "${!LOGO_LINES[@]}"; do
+    printf "${CYAN}%-20s${RESET} %s\n" "${LOGO_LINES[$i]}" "${INFO[$i]}"
+done
+
+#show remaining info, somehow it work...
+for ((i=7; i<${#INFO[@]}; i++)); do
+    printf "%-20s %s\n" "" "${INFO[$i]}"
+done
+
+
+#the end.
+echo ""
