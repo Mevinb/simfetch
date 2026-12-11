@@ -3,12 +3,7 @@
 
 # simfetch - Simple Fetch
 #A lightweight Linux System Information Tool
-#version: 1.0
-# Terminal colors oooo beauty!
-RED='\033[31m'
-GREEN='\033[32m'
-CYAN='\033[36m'
-RESET='\033[0m'
+#version: 1.1
 
 
 # Fetch Operating Sytem (like windows, mint, ubuntu etc.)
@@ -29,6 +24,8 @@ SHELL_NAME=$(basename "$SHELL")
 ARCH=$(uname -m)
 #uptime fetch
 UPTIME=$(uptime -p)
+#fetch the gpu like intel graphic
+GPU=$(lspci | grep -Ei 'VGA|3D|Display' | head -n 1 | cut -d ':' -f 3- | sed 's/^ *//')
 #logo! the fun and the hated part for me
 LOGO=$(cat << 'EOF'
     .--.
@@ -52,25 +49,19 @@ INFO=(
 		"Kernel: $KERNEL"
 		"Host: $HOST"
 		"CPU: $CPU"
+		"GPU: $GPU"
 		"ARCH: $ARCH"
 		"RAM: $USED / $TOTAL"
 		"Shell: $SHELL_NAME"
 		"Uptime: $UPTIME"
+		
 )
 
 
-# show the info
-
-#show the logo and info
-for i in "${!LOGO_LINES[@]}"; do
-    printf "${CYAN}%-20s${RESET} %s\n" "${LOGO_LINES[$i]}" "${INFO[$i]}"
+# show the logo and info (Hope this fix the dupe issue)
+for ((i=0; i<${#INFO[@]} || i<${#LOGO_LINES[@]}; i++)); do
+    printf "%-20s %s\n" "${LOGO_LINES[$i]:-}" "${INFO[$i]:-}"
 done
-
-#show remaining info, somehow it work...
-for ((i=7; i<${#INFO[@]}; i++)); do
-    printf "%-20s %s\n" "" "${INFO[$i]}"
-done
-
 
 #the end.
 echo ""
