@@ -3,7 +3,7 @@
 
 # simfetch - Simple Fetch
 #A lightweight Linux System Information Tool
-#version: 1.1
+#version: 1.2
 
 
 # Fetch Operating Sytem (like windows, mint, ubuntu etc.)
