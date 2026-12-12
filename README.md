@@ -42,6 +42,22 @@ Run simfetch:
 simfetch
 ```
 
+## Updating
+
+To update simfetch to the latest version, open a terminal and navigate to your cloned simfetch repository.
+
+Run:
+
+```bash
+make update
+```
+
+This command automatically:
+1. Pulls the latest changes from GitHub.
+2. Installs the updated simfetch script.
+
+You don't need to run `git pull` or `sudo make install` manually.
+
 ## Customization
 
 simfetch keeps customization simple. You don't need a separate configuration file because the ASCII logo is built directly into the script.
